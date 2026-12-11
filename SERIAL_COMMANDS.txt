@@ -1,0 +1,73 @@
+BLUE PILL 1-AXIS DMX UNIPOLAR CONTROLLER - SERIAL COMMANDS
+======================================================================
+
+Command port
+------------
+USART1, 115200 bit/s, 8N1, newline terminated
+PA9 = TX from Blue Pill
+PA10 = RX to Blue Pill
+
+The M1 prefix is optional. Examples "RANGE 0 1400" and
+"M1 RANGE 0 1400" are equivalent.
+
+Motion and configuration
+------------------------
+M1 RANGE <start> <stop>  Set DMX mapping: 0 -> start, 255 -> stop
+M1 START <steps>         Change the DMX 0 endpoint
+M1 END <steps>           Change the DMX 255 endpoint
+M1 POS <steps>           Set manual absolute target and turn DMX OFF
+M1 MIN <steps/s>         Set minimum moving speed (1..2000)
+M1 MAX <steps/s>         Set maximum speed (1..2000)
+M1 ACC <steps/s^2>       Set acceleration (1..100000)
+M1 DEC <steps/s^2>       Set deceleration (1..100000)
+RANGE?                   Read START and STOP endpoints
+STATUS [1]               Read complete motor and DMX status
+
+DMX
+---
+DMX ON                   Track DMX512 channel 1
+DMX OFF                  Stop accepting new DMX targets
+DMX STATUS               Read complete motor and DMX status
+DMX TIMEOUT <ms>         0=hold last target forever; max 60000 ms
+
+Control
+-------
+ZERO [1|ALL]             Set stationary software position to zero
+STOP [1|ALL]             Immediate hold and turn DMX OFF
+ENABLE [1|ALL]           Energize coils and allow movement
+DISABLE [1|ALL]          Stop, release coils and turn DMX OFF
+HELP                     Print the built-in command list
+
+Recommended first test
+----------------------
+DMX OFF
+RANGE 0 200
+MIN 20
+MAX 200
+ACC 400
+DEC 400
+ZERO
+ENABLE
+POS 50
+STATUS
+POS 0
+
+Recommended first DMX test
+--------------------------
+RANGE 0 1400
+MIN 50
+MAX 1000
+ACC 2000
+DEC 2000
+DMX TIMEOUT 1000
+DMX ON
+ENABLE
+STATUS
+
+Notes
+-----
+- START may be greater than STOP to reverse DMX motion.
+- DMX values 0 and 255 always reach the exact configured endpoints.
+- POS, STOP and DISABLE turn DMX tracking off.
+- ZERO is not homing; the controller has no position feedback.
+- Motors start disabled after reset.
