@@ -198,8 +198,8 @@ void updateMotionPlan(void) {
         (allowedSpeed > FINAL_APPROACH_SPEED_CAP)) {
       allowedSpeed = FINAL_APPROACH_SPEED_CAP;
     }
-    if (allowedSpeed < 1U) {
-      allowedSpeed = 1U;
+    if (allowedSpeed < 100U) {
+      allowedSpeed = 100U;
     }
 
     const int64_t desired = (int64_t)allowedSpeed * (int64_t)Q16_ONE;
